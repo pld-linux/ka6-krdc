@@ -1,18 +1,18 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	5.94.0
 %define		qtver		6.10.0
 %define		kaname		krdc
 Summary:	krdc
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Applications
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	dbcefa7f2f825e24c8a0fc69c57019db
+# Source0-md5:	00cac423aa2d0b679ce6042294a7214f
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6Gui-devel >= %{qtver}
@@ -44,6 +44,7 @@ BuildRequires:	ninja
 BuildRequires:	qt6-build >= %{qtver}
 BuildRequires:	rpmbuild(macros) >= 1.736
 BuildRequires:	shared-mime-info
+BuildRequires:	spice-glib-devel
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 Requires(post,postun):	desktop-file-utils
@@ -135,13 +136,15 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{kaname}.lang
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/krdc
-%{_libdir}/libkrdccore.so.*.*
-%ghost %{_libdir}/libkrdccore.so.5
+%{_libdir}/libkrdccore.so.*.*.*
+%ghost %{_libdir}/libkrdccore.so.6
 %dir %{_libdir}/qt6/plugins/krdc
 %dir %{_libdir}/qt6/plugins/krdc/kcms
 %{_libdir}/qt6/plugins/krdc/kcms/libkcm_krdc_rdpplugin.so
+%{_libdir}/qt6/plugins/krdc/kcms/libkcm_krdc_spiceplugin.so
 %{_libdir}/qt6/plugins/krdc/kcms/libkcm_krdc_vncplugin.so
 %{_libdir}/qt6/plugins/krdc/krdc_rdpplugin.so
+%{_libdir}/qt6/plugins/krdc/krdc_spiceplugin.so
 %{_libdir}/qt6/plugins/krdc/krdc_testplugin.so
 %{_libdir}/qt6/plugins/krdc/krdc_vncplugin.so
 %{_desktopdir}/org.kde.krdc.desktop
@@ -149,6 +152,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/metainfo/org.kde.krdc.appdata.xml
 %{_datadir}/qlogging-categories6/krdc.categories
 %{_datadir}/mime/packages/org.kde.krdc-mime.xml
+%{_datadir}/mime/packages/org.kde.krdc-spice-mime.xml
 %{_iconsdir}/hicolor/scalable/apps/krdc.svg
 
 %files devel
